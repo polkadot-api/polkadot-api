@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.21.3 - 2026-12-08
+
 ### Fixed
 
 - Update dependencies
