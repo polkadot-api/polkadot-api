@@ -24,11 +24,11 @@
     "format": "prettier --write README.md \"src/**/*.{js,jsx,ts,tsx,json,md}\""
   },
   "dependencies": {
-    "@commander-js/extra-typings": "^15.0.0",
+    "@commander-js/extra-typings": "^15.1.0",
     "@polkadot-api/cli": "workspace:*",
     "@polkadot-api/codegen": "workspace:*",
-    "@types/node": "^26.6.5",
-    "commander": "^15.0.0",
+    "@types/node": "^26.6.11",
+    "commander": "^15.1.0",
     "typedoc": "^0.28.20",
     "typedoc-plugin-extras": "^4.0.1",
     "typescript": "^6.0.3"
