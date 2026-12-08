@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 3.3.1 - 2026-12-08
+
+### Fixed
+
+- Update dependencies
+
 ## 3.3.0 - 2026-10-22
 
 ### Added

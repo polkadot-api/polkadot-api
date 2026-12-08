@@ -1,6 +1,6 @@
 {
   "name": "@polkadot-api/cli",
-  "version": "0.22.5",
+  "version": "0.22.6",
   "author": "Victor Oliva (https://github.com/voliva)",
   "repository": {
     "type": "git",
@@ -37,7 +37,7 @@
     "format": "prettier --write README.md \"src/**/*.{js,jsx,ts,tsx,json,md}\""
   },
   "dependencies": {
-    "@commander-js/extra-typings": "^15.0.0",
+    "@commander-js/extra-typings": "^15.1.0",
     "@polkadot-api/codegen": "workspace:*",
     "@polkadot-api/ink-contracts": "workspace:*",
     "@polkadot-api/json-rpc-provider": "workspace:*",
@@ -52,21 +52,21 @@
     "@polkadot-api/wasm-executor": "^0.2.3",
     "@polkadot-api/ws-middleware": "workspace:*",
     "@polkadot-api/ws-provider": "workspace:*",
-    "@types/node": "^26.6.5",
-    "commander": "^15.0.0",
-    "execa": "^10.2.0",
+    "@types/node": "^26.6.11",
+    "commander": "^15.1.0",
+    "execa": "^10.2.1",
     "fs.promises.exists": "^1.1.4",
-    "ora": "^9.4.1",
+    "ora": "^10.0.0",
     "read-pkg": "^10.1.0",
-    "rollup": "^4.64.12",
+    "rollup": "^4.70.0",
     "rollup-plugin-esbuild": "^6.2.1",
     "rxjs": "^7.8.2",
     "tsc-prog": "^2.3.0",
     "typescript": "^6.0.3",
-    "write-package": "^7.2.0"
+    "write-package": "^8.0.0"
   },
   "devDependencies": {
     "@polkadot-api/json-rpc-provider": "workspace:*",
-    "@swc/core": "^1.16.18"
+    "@swc/core": "^1.16.30"
   }
 }
