@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.19.5 - 2026-12-08
+
+### Fixed
+
+- Update dependencies
+
 ## 0.19.4 - 2026-10-22
 
 ### Fixed
