@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- `ws`: a request that is resent after a reconnection now gets its reply with its original id. [#1473](https://github.com/polkadot-api/polkadot-api/issues/1473)
+
 ## 3.3.1 - 2026-12-08
 
 ### Fixed
