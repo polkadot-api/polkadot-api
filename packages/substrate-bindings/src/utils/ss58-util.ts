@@ -41,10 +41,12 @@ export const getSs58AddressInfo = (address: SS58String): SS58AddressInfo => {
   }
 }
 
-const prefixBytesToNumber = (bytes: Uint8Array) => {
-  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
-  return dv.byteLength === 1 ? dv.getUint8(0) : dv.getUint16(0)
-}
+const prefixBytesToNumber = (bytes: Uint8Array) =>
+  bytes.length === 1
+    ? bytes[0]
+    : ((bytes[0] & 0b0011_1111) << 2) |
+      (bytes[1] >> 6) |
+      ((bytes[1] & 0b0011_1111) << 8)
 
 const pkToBigint = (publicKey: Uint8Array) => {
   let result = 0n
