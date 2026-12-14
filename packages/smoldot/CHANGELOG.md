@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- Update smoldot to `~3.10.0`
+
 ## 0.4.10 - 2026-12-08
 
 ### Fixed

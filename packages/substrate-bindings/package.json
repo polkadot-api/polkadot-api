@@ -34,7 +34,7 @@
   "dependencies": {
     "@noble/hashes": "^2.5.0",
     "@polkadot-api/utils": "workspace:*",
-    "@scure/base": "^2.4.0",
+    "@scure/base": "^2.5.1",
     "scale-ts": "^1.6.1"
   },
   "devDependencies": {
