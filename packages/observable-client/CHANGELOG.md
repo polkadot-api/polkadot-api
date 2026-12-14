@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- Operations refused with `limitReached` no longer stay pending forever (blocking every later operation) when the last running operation completes at the same time.
+
 ## 0.19.5 - 2026-12-08
 
 ### Fixed

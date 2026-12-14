@@ -107,6 +107,8 @@ export const getWithRecovery = () => {
     setTeardown(task.source$, fn(task))
   }
 
+  let nRunning = 0
+
   const onEmptySlot = () => {
     const data = pendingTasks.pop()
     if (!data) return
@@ -121,16 +123,21 @@ export const getWithRecovery = () => {
   }) => {
     const { source$, observer } = data
 
+    nRunning++
     let isOperationLimit = false
     const subscription = source$.subscribe({
       next(x) {
         observer.next(x)
       },
       error(e) {
-        ;(isOperationLimit =
-          e instanceof Error && e.name === OperationLimitError.errorName)
-          ? addTask(data, true)
-          : observer.error(e)
+        isOperationLimit =
+          e instanceof Error && e.name === OperationLimitError.errorName
+        if (!isOperationLimit) return observer.error(e)
+
+        nRunning--
+        addTask(data, true)
+        // Nothing else is running, so no slot would be freed to resume the queue
+        if (!nRunning) onEmptySlot()
       },
       complete() {
         observer.complete()
@@ -139,10 +146,14 @@ export const getWithRecovery = () => {
 
     if (!subscription.closed) {
       setTeardown(source$, () => {
+        nRunning--
         subscription.unsubscribe()
         onEmptySlot()
       })
-    } else if (!isOperationLimit) onEmptySlot()
+    } else if (!isOperationLimit) {
+      nRunning--
+      onEmptySlot()
+    }
   }
 
   const withRecovery =
