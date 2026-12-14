@@ -68,6 +68,18 @@ export const getExternalForkliftProvider = (name: string) => {
   ] as const
 }
 
+// Connects to the common forklift process through an actual WebSocket.
+// Useful for testing everything that sits on top of the socket: the middleware,
+// the reconnections, etc.
+export const getForkliftWsProvider = (
+  name: string,
+  config?: Parameters<typeof getWsProvider>[1],
+) =>
+  withLogs(
+    `./logs/LOGS_${NODE_VERSION}_${name}_${id++}_OUT_JSON_RPC`,
+    getWsProvider(`ws://localhost:${PORT}`, config),
+  )
+
 const onDisconnect =
   (provider: JsonRpcProvider, cb: () => void): JsonRpcProvider =>
   (onMsg) => {

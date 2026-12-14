@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- Decode two byte SS58 prefixes (64 and above) correctly in `getSs58AddressInfo`.
+
 ## 0.21.3 - 2026-12-08
 
 ### Fixed

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Fixed
+
+- Operations refused with `limitReached` no longer stay pending forever (blocking every later operation) when the last running operation completes at the same time.
+- `ws`: a request that is resent after a reconnection now gets its reply with its original id. [#1473](https://github.com/polkadot-api/polkadot-api/issues/1473)
+- `getSs58AddressInfo` returns the wrong `ss58Format` for addresses with a two byte prefix (64 and above).
+
 ## 3.3.1 - 2026-12-08
 
 ### Fixed
