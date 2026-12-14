@@ -1,6 +1,6 @@
 import { expect, test } from "vitest"
 
-import { AccountId, SS58String } from "@/."
+import { AccountId, getSs58AddressInfo, SS58String } from "@/."
 import { toHex } from "@polkadot-api/utils"
 
 test.each([
@@ -23,6 +23,14 @@ test.each([
     const publicKey = codec.enc(ss58Address)
     expect(toHex(publicKey)).toBe(hexPublicKey)
     expect(codec.dec(publicKey)).toBe(ss58Address)
+  },
+)
+
+test.each([64, 2032, 16383])(
+  "getSs58AddressInfo should return the two byte ss58 prefix %i",
+  (prefix) => {
+    const address = AccountId(prefix).dec(new Uint8Array(32))
+    expect(getSs58AddressInfo(address)).toMatchObject({ ss58Format: prefix })
   },
 )
 
