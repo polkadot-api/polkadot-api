@@ -12,7 +12,7 @@
     "@polkadot-api/smoldot": "workspace:*",
     "@polkadot-api/substrate-client": "workspace:*",
     "@polkadot-api/ws-provider": "workspace:*",
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.12"
   },
   "type": "module",
   "exports": {

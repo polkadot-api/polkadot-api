@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.4.4 - 2026-12-14
+
 ### Fixed
 
 - `withNumericIds` no longer mutates the caller's request, so a request that is resent after a reconnection gets its reply with its original id. [#1473](https://github.com/polkadot-api/polkadot-api/issues/1473)
