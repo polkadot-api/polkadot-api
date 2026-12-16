@@ -1,6 +1,11 @@
 import { expect, test } from "vitest"
 
-import { AccountId, getSs58AddressInfo, SS58String } from "@/."
+import {
+  AccountId,
+  fromBufferToBase58,
+  getSs58AddressInfo,
+  SS58String,
+} from "@/."
 import { toHex } from "@polkadot-api/utils"
 
 test.each([
@@ -65,4 +70,10 @@ test("AccountId encode shouldn't throw with an invalid ss58 prefix", () => {
   const ss58Address =
     "5HTFSjkXgjYXHL4zHqfRA4HH8LbserTLRWfcm3xe43ksQDe4" as SS58String
   expect(() => codec.enc(ss58Address)).not.toThrowError("Invalid SS58 prefix")
+})
+
+test("fromBufferToBase58 should encode public keys that share a buffer", () => {
+  const toSs58 = fromBufferToBase58(42)
+  const keys = new Uint8Array(64).fill(1, 32)
+  expect(toSs58(keys.subarray(0, 32))).not.toBe(toSs58(keys.subarray(32)))
 })
