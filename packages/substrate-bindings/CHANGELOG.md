@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- `fromBufferToBase58` returned the address of the wrong public key for keys that are views into a larger buffer.
+
 ## 0.21.4 - 2026-12-14
 
 ### Fixed

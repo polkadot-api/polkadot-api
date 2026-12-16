@@ -50,7 +50,11 @@ const prefixBytesToNumber = (bytes: Uint8Array) =>
 
 const pkToBigint = (publicKey: Uint8Array) => {
   let result = 0n
-  const dv = new DataView(publicKey.buffer)
+  const dv = new DataView(
+    publicKey.buffer,
+    publicKey.byteOffset,
+    publicKey.byteLength,
+  )
   const big64s = Math.floor(publicKey.length / 8)
   for (let i = 0; i < big64s; i++)
     result = (result << 64n) | dv.getBigUint64(i * 8)
