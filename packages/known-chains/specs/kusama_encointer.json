@@ -1,8 +1,6 @@
 {
   "bootNodes": [
-    "/dns/encointer-kusama-bootnode.turboflakes.io/tcp/30725/wss/p2p/12D3KooWCXoAM2ucUEhMhLkZVWJ6hMCHqV2K4sjVM27t5ZGv4XU6",
-    "/dns/boot.metaspan.io/tcp/26072/p2p/12D3KooWLmgaZQ1dyUBpd2CPPVsq4UDovsQXuvfvtGuf95i8Lv1y",
-    "/dns/boot.metaspan.io/tcp/26076/wss/p2p/12D3KooWLmgaZQ1dyUBpd2CPPVsq4UDovsQXuvfvtGuf95i8Lv1y"
+    "/dns/encointer-kusama-bootnode.turboflakes.io/tcp/30725/wss/p2p/12D3KooWCXoAM2ucUEhMhLkZVWJ6hMCHqV2K4sjVM27t5ZGv4XU6"
   ],
   "chainType": "Live",
   "codeSubstitutes": {},
